@@ -4,36 +4,23 @@ Instructions for coding agents, and for humans, working in this repository.
 
 ## What this repository is
 
-An educational, hands-on repository: a lab (for example a CNCF Project Focus or AAIF Project Focus episode), a policy set or a study. Labs run on a local kind cluster unless a lab header says otherwise.
+The companion repository of CNCF Project Focus episode #9: Kueue and Volcano. The episode relies on the official quick starts (Kueue Quick Start on kueue.sigs.k8s.io, Volcano Quick Start on volcano.sh), so this repository holds no lab of its own yet: the README and the episode carousel.
 
 ## Layout
 
-- `labs/NN-<name>/`: one folder per lab, with `README.md` (header, then steps), `manifests/` and `scripts/`.
-- `cluster/kind-config.yaml`: the local cluster.
-- `carousel/` (only when the repo accompanies a published piece): the PDF, named in kebab-case, for example `cncf-project-focus-07-hami.pdf`.
-- `VERIFIED.md`: one line per verified run.
+- `README.md`: what the episode covers and where the labs are.
+- `carousel/cncf-project-focus-09-kueue-volcano.pdf`: the episode carousel.
 
-## Commands
-
-```bash
-make help                   # list targets
-make cluster-up             # create the kind cluster
-make lab LAB=01-example     # apply the manifests of a lab
-make verify LAB=01-example  # run the lab's verify script
-make lint                   # same checks as CI
-make clean                  # delete the cluster
-```
+If an own lab is added later, follow the lab template (`christian-dussol-cloud-native/lab-template`): `labs/NN-<name>/` with a header, `manifests/`, `scripts/`, a `Makefile` and `VERIFIED.md`.
 
 ## Rules
 
-- Names (namespaces, services, apps) match the published piece when there is one. Never rename them after publication: posts, articles and the site link to them.
+- Once the episode is published, this repository is linked from [christiandussol.dev](https://www.christiandussol.dev). From then on, never move or rename a file without updating the site in the same batch.
 - Every output shown in a README comes from a real run. Never invent, shorten or "clean up" an output.
-- After a successful run, add a line to `VERIFIED.md` (date, versions, environment) and update the lab header.
-- Pin versions: images, charts and tools, in the lab header and in the manifests.
 - File names: lowercase kebab-case, no spaces, no `#`.
 - Documentation in English. No em dashes.
 - Every change goes through a pull request; `main` is protected.
-- Before restructuring a published repo, tag the current state (for example `published-ep07`).
+- Tag the state at publication `published-ep09`.
 
 ## Licenses
 

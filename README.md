@@ -1,33 +1,31 @@
-# Lab template
+# Kueue and Volcano Learning Resources
 
-Template for the hands-on repositories of the organization: labs (including CNCF Project Focus and AAIF Project Focus episodes), policy sets and studies. Click **Use this template**, then follow the checklist below.
+> Educational repository for learning gang scheduling and batch admission on Kubernetes with Kueue and Volcano
 
-## After creating a repo from this template
+Part of **CNCF Project Focus** series, exploring cloud-native technologies in depth. Episode #9 closes the Cloud Native AI Infrastructure arc.
 
-1. Replace this README with the repo README (see the structure below).
-2. Rename `labs/01-example/` and fix its header. Delete the example manifests. A repo that is not a lab (a policy set, a study) can replace `labs/` with its own layout and set the `manifests` input of the CI.
-3. If the repo accompanies a published piece, put the PDF in `carousel/`, named in kebab-case. Otherwise delete `carousel/`.
-4. Protect `main` with a ruleset: pull request required, no force push, no deletion.
-5. Open a first pull request: CI runs the shared checks.
+## About This Repository
 
-## README structure
+This repository accompanies the episode on **gang scheduling**: starting a job's pods on an all-or-nothing basis, so that no half-started job holds GPUs it cannot use. Three components can enforce that rule, each in its own way:
 
-```markdown
-# <Project or topic>
+- **Kueue**, a Kubernetes subproject owned by SIG Scheduling, decides when a job may start and on which resources. kube-scheduler still picks the node.
+- **Volcano**, a CNCF Incubating project, is a separate scheduler that places a job's pods as one group.
+- **kube-scheduler** can now place a group of pods in one decision, in beta and behind a feature gate.
 
-> <One line: what this repo shows>
+**Labs.** This episode uses the official quick starts rather than a lab of my own: the Kueue Quick Start ([kueue.sigs.k8s.io](https://kueue.sigs.k8s.io)) and the Volcano Quick Start, Deploy a Volcano Job ([volcano.sh](https://volcano.sh)).
 
-<Context, for example: Part of **CNCF Project Focus** series, Episode #NN: <Project>.>
+### [carousel/](./carousel)
 
-## Labs
-
-- [01-<name>](./labs/01-<name>): <what it shows>
+The episode carousel: [CNCF Project Focus #9: Kueue and Volcano](./carousel/cncf-project-focus-09-kueue-volcano.pdf)
 
 ## Licenses
 
-Code under Apache-2.0, content under CC BY-SA 4.0.
-```
+Code (manifests, scripts, configuration) is licensed under the [Apache License 2.0](./LICENSE). Documentation and the carousel are licensed under [CC BY-SA 4.0](./LICENSE-content).
 
-## What CI checks
+## 👤 Author
 
-The shared workflow in `christian-dussol-cloud-native/.github`: file names, em dashes, YAML, shell scripts, Markdown and Kubernetes manifests (`labs/*/manifests/` by default, configurable with the `manifests` input). Run the same checks locally with `make lint`.
+[Christian Dussol](https://www.linkedin.com/in/christiandussol/)
+
+---
+
+**Part of CNCF Project Focus series**, Episode #9: Kueue and Volcano
