@@ -15,12 +15,12 @@ If an own lab is added later, follow the lab template (`christian-dussol-cloud-n
 
 ## Rules
 
-- Once the episode is published, this repository is linked from [christiandussol.dev](https://www.christiandussol.dev). From then on, never move or rename a file without updating the site in the same batch.
+- This repository is published and linked from [christiandussol.dev](https://www.christiandussol.dev) and the knowledge hub. Never move or rename a file without updating them in the same batch.
 - Every output shown in a README comes from a real run. Never invent, shorten or "clean up" an output.
 - File names: lowercase kebab-case, no spaces, no `#`.
 - Documentation in English. No em dashes.
 - Every change goes through a pull request; `main` is protected.
-- Tag the state at publication `published-ep09`.
+- The state at publication is tagged `published-ep09`.
 
 ## Licenses
 
